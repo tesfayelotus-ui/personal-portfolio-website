@@ -65,10 +65,13 @@ if (backToTop) {
 }
 
 if (menuToggle && navMenu) {
-  const closeMenu = () => {
+  const closeMenu = (restoreFocus = false) => {
     menuToggle.setAttribute("aria-expanded", "false");
     menuToggle.setAttribute("aria-label", "Open navigation menu");
     navMenu.classList.remove("is-open");
+    if (restoreFocus) {
+      menuToggle.focus();
+    }
   };
 
   menuToggle.addEventListener("click", () => {
@@ -83,13 +86,13 @@ if (menuToggle && navMenu) {
 
   navMenu.addEventListener("click", (event) => {
     if (event.target instanceof HTMLAnchorElement) {
-      closeMenu();
+      closeMenu(true);
     }
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      closeMenu();
+    if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+      closeMenu(true);
     }
   });
 }
