@@ -27,6 +27,26 @@ if (profilePhoto) {
   }
 }
 
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!prefersReducedMotion && "IntersectionObserver" in window) {
+  const sectionObserver = new IntersectionObserver(
+    (entries, observer) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.1 },
+  );
+
+  document.querySelectorAll("main > section").forEach((section) => {
+    section.classList.add("reveal-on-scroll");
+    sectionObserver.observe(section);
+  });
+}
+
 if (menuToggle && navMenu) {
   const closeMenu = () => {
     menuToggle.setAttribute("aria-expanded", "false");
