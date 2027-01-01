@@ -1,0 +1,74 @@
+.why-engineering {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(40px, 8vw, 110px);
+  padding-block: 94px 100px;
+  border-top: 1px solid var(--line);
+}
+
+.why-engineering-heading h2 {
+  margin: 20px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 500;
+  letter-spacing: -0.07em;
+  line-height: 1.08;
+}
+
+.why-engineering-heading h2 span {
+  color: var(--blue-bright);
+}
+
+.why-engineering-copy {
+  max-width: 620px;
+  padding-top: 16px;
+}
+
+.why-engineering-copy p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.why-engineering-copy .why-engineering-lead {
+  margin-bottom: 20px;
+  color: #e8eef8;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .why-engineering {
+    gap: 45px;
+    padding-block: 80px 88px;
+  }
+}
+
+@media (max-width: 640px) {
+  .why-engineering {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-block: 68px 74px;
+  }
+
+  .why-engineering-heading h2 {
+    margin-top: 18px;
+    font-size: clamp(2.5rem, 11vw, 3.4rem);
+  }
+
+  .why-engineering-copy {
+    padding-top: 0;
+  }
+
+  .why-engineering-copy p {
+    font-size: 13px;
+  }
+
+  .why-engineering-copy .why-engineering-lead {
+    font-size: 1.2rem;
+  }
+}
