@@ -29,6 +29,7 @@
     <link rel="stylesheet" href="profile.css">
     <link rel="stylesheet" href="skills.css">
     <link rel="stylesheet" href="education.css">
+    <link rel="stylesheet" href="certificates.css">
     <link rel="stylesheet" href="projects.css">
     <link rel="stylesheet" href="future-goals.css">
     <link rel="stylesheet" href="contact.css">
@@ -305,6 +306,36 @@
             <p>I’m drawn to Computer Engineering and the connections between software, hardware, intelligent systems, and emerging technologies.</p>
           </div>
         </aside>
+      </section>
+
+      <section class="certificates page-width" id="certificates" aria-labelledby="certificates-title">
+        <div class="certificates-heading">
+          <p class="section-kicker">Credentials</p>
+          <h2 id="certificates-title">Certificates <span>&amp; Credentials</span></h2>
+          <p class="certificates-intro">This section will highlight certificates and verified achievements as they become available.</p>
+        </div>
+        <div class="certificates-empty">
+          <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <path d="M12 6h17l8 8v28H12z"></path>
+            <path d="M29 6v9h8M18 24h13m-13 6h13m-13 6h8"></path>
+            <circle cx="34" cy="35" r="7"></circle>
+            <path d="m31 35 2 2 4-4"></path>
+          </svg>
+          <p>No certificates or verified achievements to display yet. They’ll be added here as they become available.</p>
+        </div>
+        <template id="certificate-entry-template">
+          <article class="certificate-card">
+            <div class="certificate-card-content">
+              <h3 data-certificate-title></h3>
+              <dl class="certificate-details">
+                <div><dt>Issuing organization</dt><dd data-certificate-issuer></dd></div>
+                <div><dt>Date earned</dt><dd><time data-certificate-date></time></dd></div>
+              </dl>
+              <a class="certificate-link" data-certificate-file hidden>View certificate</a>
+              <a class="certificate-link" data-certificate-verification hidden>Verify certificate</a>
+            </div>
+          </article>
+        </template>
       </section>
 
       <section class="projects page-width" id="projects" tabindex="-1" aria-labelledby="projects-title">
