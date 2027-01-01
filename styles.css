@@ -113,7 +113,17 @@ h1 { margin-block: 25px 16px; font-family: var(--font-display); font-size: clamp
 .section-kicker { margin-bottom: 8px; font-size: 9px; }
 .projects h2 { margin-bottom: 0; font-family: var(--font-display); font-size: 30px; font-weight: 500; letter-spacing: -0.05em; }
 .projects-note { margin-bottom: 0; color: var(--muted); font-size: 13px; }
-.site-footer { display: flex; min-height: 70px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); color: #74849a; font-size: 10px; }
+.site-footer { display: flex; min-height: 0; flex-direction: column; gap: 22px; padding-block: 27px 19px; border-top: 1px solid var(--line); color: #74849a; font-size: 11px; }
+.footer-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.footer-brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 10px; color: #e8eef8; }
+.footer-brand-name { font-family: var(--font-display); font-size: 14px; font-weight: 600; letter-spacing: -0.035em; }
+.footer-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px; }
+.footer-nav a, .footer-github { color: #aab8ca; transition: color 180ms ease, border-color 180ms ease, background 180ms ease; }
+.footer-nav a:hover, .footer-github:hover { color: var(--ink); }
+.footer-github { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid rgb(112 167 255 / 22%); border-radius: 6px; background: rgb(112 167 255 / 5%); color: #c4d9f7; }
+.footer-github span { color: var(--blue-bright); }
+.footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 15px; border-top: 1px solid rgb(255 255 255 / 7%); }
+.footer-bottom p { margin: 0; }
 .footer-star { padding-left: 3px; color: var(--blue); }
 @keyframes drift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
 @media (min-width: 1440px) { .hero { min-height: 750px; } }
@@ -132,6 +142,9 @@ h1 { margin-block: 25px 16px; font-family: var(--font-display); font-size: clamp
 }
 @media (max-width: 640px) {
   .page-width { width: calc(100% - 40px); }
+  .footer-top { align-items: flex-start; flex-direction: column; gap: 18px; }
+  .footer-nav { justify-content: flex-start; gap: 14px 20px; }
+  .footer-bottom { align-items: flex-start; flex-direction: column; gap: 8px; }
   .site-nav { min-height: 72px; }
   .menu-toggle { display: flex; width: 42px; height: 42px; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--line); border-radius: 8px; background: rgb(255 255 255 / 3%); cursor: pointer; }
   .menu-toggle span { width: 16px; height: 1.5px; border-radius: 2px; background: #e8eef8; transition: transform 180ms ease, width 180ms ease; }
