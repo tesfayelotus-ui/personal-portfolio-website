@@ -47,6 +47,23 @@ if (!prefersReducedMotion && "IntersectionObserver" in window) {
   });
 }
 
+const backToTop = document.querySelector("#back-to-top");
+if (backToTop) {
+  const updateBackToTopVisibility = () => {
+    backToTop.classList.toggle("is-visible", window.scrollY > 320);
+  };
+
+  window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
+  updateBackToTopVisibility();
+
+  backToTop.addEventListener("click", () => {
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth";
+    window.scrollTo({ top: 0, behavior });
+  });
+}
+
 if (menuToggle && navMenu) {
   const closeMenu = () => {
     menuToggle.setAttribute("aria-expanded", "false");
