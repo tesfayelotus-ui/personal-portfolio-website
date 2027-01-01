@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tesfayelotus-ui.github.io/personal-portfolio-website/sitemap.xml
