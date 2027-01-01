@@ -1,9 +1,30 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const navMenu = document.querySelector("#primary-menu");
 const currentYear = document.querySelector("#current-year");
+const profilePhoto = document.querySelector(".profile-photo");
 
 if (currentYear) {
   currentYear.textContent = new Date().getFullYear();
+}
+
+if (profilePhoto) {
+  const profileFrame = profilePhoto.closest(".profile-frame");
+  const showProfilePhoto = () => profileFrame?.classList.add("has-photo");
+  const hideProfilePhoto = () => {
+    profileFrame?.classList.remove("has-photo");
+    profilePhoto.hidden = true;
+  };
+
+  profilePhoto.addEventListener("load", showProfilePhoto, { once: true });
+  profilePhoto.addEventListener("error", hideProfilePhoto, { once: true });
+
+  if (profilePhoto.complete) {
+    if (profilePhoto.naturalWidth > 0) {
+      showProfilePhoto();
+    } else {
+      hideProfilePhoto();
+    }
+  }
 }
 
 if (menuToggle && navMenu) {
