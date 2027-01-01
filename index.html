@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="skills.css">
     <link rel="stylesheet" href="education.css">
+    <link rel="stylesheet" href="projects.css">
     <script src="script.js" defer></script>
   </head>
   <body>
@@ -255,11 +256,24 @@
       </section>
 
       <section class="projects page-width" id="projects" aria-labelledby="projects-title">
-        <div>
-          <p class="section-kicker">The next chapter</p>
+        <div class="projects-heading">
+          <p class="section-kicker">Selected work</p>
           <h2 id="projects-title">Projects</h2>
         </div>
-        <p class="projects-note">A place for future work and ideas.</p>
+        <article class="project-card" aria-labelledby="lotus-title">
+          <div class="project-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M24 7v9m0 16v9M7 24h9m16 0h9M12 12l6 6m12 12 6 6m0-24-6 6m-12 12-6 6"></path><circle cx="24" cy="24" r="8"></circle><circle cx="24" cy="24" r="2"></circle></svg>
+            <span>AI / 01</span>
+          </div>
+          <div class="project-content">
+            <div class="project-meta">
+              <p class="project-type">AI Agent Web Application</p>
+              <span class="project-status"><span></span>In Progress</span>
+            </div>
+            <h3 id="lotus-title">Lotus AI Manager</h3>
+            <p class="project-description">An ongoing project focused on building an AI-powered web application that helps users manage tasks and interact with an intelligent assistant.</p>
+          </div>
+        </article>
       </section>
     </main>
 
