@@ -95,6 +95,20 @@ h1 { margin-block: 25px 16px; font-family: var(--font-display); font-size: clamp
 .tag-symbol { font-size: 17px; }
 .art-index { position: absolute; right: 3px; bottom: 25px; color: #7688a0; font-family: var(--font-display); font-size: 10px; letter-spacing: 0.1em; }
 .art-index span { padding-inline: 5px; color: #40536d; }
+.about { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(45px, 9vw, 125px); padding-block: 104px 112px; border-top: 1px solid var(--line); }
+.about-heading { position: relative; min-height: 260px; }
+.about-heading h2 { margin-block: 24px 0; font-family: var(--font-display); font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 500; letter-spacing: -0.07em; line-height: 1.08; }
+.about-heading h2 span { color: var(--blue-bright); }
+.about-marker { position: absolute; bottom: 5px; left: 0; display: flex; align-items: center; gap: 5px; }
+.about-marker > span:not(.marker-label) { width: 5px; height: 5px; border-radius: 50%; background: #476283; }
+.about-marker > span:nth-child(2) { background: #648fc4; }
+.about-marker > span:nth-child(3) { background: var(--blue-bright); }
+.marker-label { margin-left: 8px; color: #71849e; font-size: 9px; font-weight: 600; letter-spacing: 0.13em; }
+.about-copy { max-width: 620px; padding-top: 24px; }
+.about-copy p { margin-bottom: 19px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+.about-copy .about-lead { margin-bottom: 20px; color: #e8eef8; font-family: var(--font-display); font-size: clamp(1.2rem, 2.4vw, 1.55rem); font-weight: 400; letter-spacing: -0.035em; line-height: 1.55; }
+.interest-list { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 27px; }
+.interest-list span { padding: 8px 11px; border: 1px solid rgb(112 167 255 / 18%); border-radius: 5px; background: rgb(112 167 255 / 5%); color: #b7c9e2; font-size: 10px; line-height: 1.3; }
 .projects { display: flex; min-height: 175px; align-items: center; justify-content: space-between; gap: 30px; border-top: 1px solid var(--line); }
 .section-kicker { margin-bottom: 8px; font-size: 9px; }
 .projects h2 { margin-bottom: 0; font-family: var(--font-display); font-size: 30px; font-weight: 500; letter-spacing: -0.05em; }
@@ -114,6 +128,7 @@ h1 { margin-block: 25px 16px; font-family: var(--font-display); font-size: clamp
   .chip-icon { width: 150px; }
   .tag-top { top: 38px; right: -3px; }
   .tag-bottom { bottom: 48px; left: -3px; }
+  .about { grid-template-columns: 0.75fr 1.25fr; gap: 45px; padding-block: 80px 88px; }
 }
 @media (max-width: 640px) {
   .page-width { width: calc(100% - 40px); }
@@ -144,6 +159,15 @@ h1 { margin-block: 25px 16px; font-family: var(--font-display); font-size: clamp
   .tag-bottom { bottom: 39px; left: 0; }
   .art-index { right: 0; bottom: 7px; }
   .projects { min-height: 145px; }
+  .about { grid-template-columns: 1fr; gap: 28px; padding-block: 68px 74px; }
+  .about-heading { min-height: initial; }
+  .about-heading h2 { margin-block: 18px 0; font-size: clamp(2.5rem, 11vw, 3.4rem); }
+  .about-marker { top: 3px; right: 0; bottom: auto; left: auto; }
+  .about-copy { padding-top: 0; }
+  .about-copy p { font-size: 13px; }
+  .about-copy .about-lead { font-size: 1.2rem; }
+  .interest-list { gap: 7px; margin-top: 22px; }
+  .interest-list span { padding: 7px 9px; font-size: 9px; }
 }
 @media (max-width: 380px) {
   .page-width { width: calc(100% - 32px); }
