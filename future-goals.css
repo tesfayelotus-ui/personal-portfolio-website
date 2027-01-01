@@ -1,0 +1,115 @@
+.future-goals {
+  padding-block: 74px 92px;
+  border-top: 1px solid var(--line);
+}
+
+.future-goals-heading {
+  margin-bottom: 26px;
+}
+
+.future-goals-heading h2 {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.5vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -0.07em;
+}
+
+.future-goals-heading h2 span {
+  color: var(--blue-bright);
+}
+
+.future-goals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.future-goal-card {
+  position: relative;
+  min-height: 205px;
+  padding: 22px 21px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgb(255 255 255 / 3%), transparent 75%), #0a1a2e;
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.future-goal-card:hover {
+  transform: translateY(-2px);
+  border-color: rgb(112 167 255 / 32%);
+  background-color: #0c1e34;
+}
+
+.goal-index {
+  display: inline-block;
+  margin-bottom: 25px;
+  color: var(--blue-bright);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.future-goal-card h3 {
+  margin: 0 0 9px;
+  color: #edf3fb;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.future-goal-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+@media (max-width: 900px) {
+  .future-goals {
+    padding-block: 65px 80px;
+  }
+
+  .future-goals-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .future-goal-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .future-goals {
+    padding-block: 58px 70px;
+  }
+
+  .future-goals-heading {
+    margin-bottom: 20px;
+  }
+
+  .future-goals-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .future-goal-card,
+  .future-goal-card:last-child {
+    min-height: 0;
+    grid-column: auto;
+    padding: 18px;
+  }
+
+  .goal-index {
+    margin-bottom: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .future-goal-card {
+    transition: none;
+  }
+}
