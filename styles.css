@@ -576,3 +576,24 @@ html[data-theme="light"] body .site-header .site-nav .nav-menu > .theme-toggle s
 .site-header .site-nav .nav-menu > .theme-toggle:active {
   transform: none !important;
 }
+
+/* Anchor the navigation row so the theme switch never shifts with the active page link. */
+@media (min-width: 641px) {
+  .site-header .site-nav {
+    justify-content: flex-start;
+  }
+  .site-header .site-nav > .nav-menu {
+    flex: 1 1 auto;
+    width: auto;
+    margin-left: 32px;
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 640px) {
+  .site-header .site-nav > .nav-menu {
+    flex: 1 0 100%;
+    width: 100%;
+    margin-left: 0;
+    justify-content: center;
+  }
+}
