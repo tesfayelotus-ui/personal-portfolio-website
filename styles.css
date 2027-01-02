@@ -597,3 +597,16 @@ html[data-theme="light"] body .site-header .site-nav .nav-menu > .theme-toggle s
     justify-content: center;
   }
 }
+
+/* Keep the logo, theme switch, and navigation together as one compact row. */
+@media (min-width: 641px) {
+  .site-header .site-nav {
+    justify-content: flex-start;
+  }
+  .site-header .site-nav > .nav-menu {
+    flex: 0 0 auto;
+    width: auto;
+    margin-left: 28px;
+    justify-content: flex-start;
+  }
+}
