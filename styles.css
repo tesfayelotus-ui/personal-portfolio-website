@@ -664,3 +664,62 @@ html[data-theme="light"] .site-header .site-nav > .theme-toggle .sun-icon {
 html[data-theme="light"] .site-header .site-nav > .theme-toggle .moon-icon {
   display: block !important;
 }
+
+
+/* Definitive desktop header layout: brand | theme switch | navigation. */
+@media (min-width: 641px) {
+  .site-header .site-nav {
+    display: grid !important;
+    grid-template-columns: max-content 36px minmax(0, 1fr);
+    align-items: center;
+    justify-content: initial;
+    column-gap: 28px;
+  }
+  .site-header .site-nav > .brand-group {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .site-header .site-nav > .theme-toggle {
+    grid-column: 2;
+    grid-row: 1;
+    width: 36px !important;
+    min-width: 36px !important;
+    max-width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    max-height: 36px !important;
+    margin: 0 !important;
+    flex: none !important;
+    transform: none !important;
+  }
+  .site-header .site-nav > .nav-menu {
+    grid-column: 3;
+    grid-row: 1;
+    display: flex;
+    width: auto;
+    min-width: 0;
+    margin: 0 !important;
+    justify-content: flex-start;
+    gap: 14px;
+  }
+}
+/* The selected theme has one matching icon, never both. */
+.site-header .site-nav > .theme-toggle .sun-icon,
+.site-header .site-nav > .theme-toggle .moon-icon {
+  display: none !important;
+}
+html[data-theme="light"] .site-header .site-nav > .theme-toggle .sun-icon {
+  display: block !important;
+}
+html[data-theme="dark"] .site-header .site-nav > .theme-toggle .moon-icon {
+  display: block !important;
+}
+@media (max-width: 640px) {
+  .site-header .site-nav > .theme-toggle {
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    margin: 0 0 0 auto !important;
+  }
+}
