@@ -100,22 +100,25 @@ if (menuToggle && navMenu) {
 
 const themeToggle = document.querySelector(".theme-toggle");
 if (themeToggle) {
-  const themeIcon = themeToggle.querySelector(".theme-toggle-icon");
-  const themeLabel = themeToggle.querySelector(".theme-toggle-label");
   const themeColor = document.querySelector('meta[name="theme-color"]');
 
   const applyTheme = (theme) => {
-    const isLight = theme === "light";
-    document.documentElement.dataset.theme = isLight ? "light" : "dark";
+    const selectedTheme = theme === "dark" ? "dark" : "light";
+    const isLight = selectedTheme === "light";
+    document.documentElement.dataset.theme = selectedTheme;
     themeToggle.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
     themeToggle.setAttribute("title", isLight ? "Switch to dark mode" : "Switch to light mode");
     themeToggle.setAttribute("aria-pressed", String(isLight));
-    if (themeIcon) themeIcon.textContent = isLight ? "☾" : "☀";
-    if (themeLabel) themeLabel.textContent = isLight ? "Dark mode" : "Light mode";
-    if (themeColor) themeColor.setAttribute("content", isLight ? "#f4f7fc" : "#071426");
+    if (themeColor) themeColor.setAttribute("content", isLight ? "#f6f8fc" : "#071426");
   };
 
-  applyTheme(document.documentElement.dataset.theme || "dark");
+  let savedTheme = "light";
+  try {
+    savedTheme = localStorage.getItem("portfolio-theme") || "light";
+  } catch {
+    // Light mode remains the default when browser storage is unavailable.
+  }
+  applyTheme(savedTheme);
 
   themeToggle.addEventListener("click", () => {
     const nextTheme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
@@ -123,7 +126,7 @@ if (themeToggle) {
     try {
       localStorage.setItem("portfolio-theme", nextTheme);
     } catch {
-      // The theme still works for this page when storage is unavailable.
+      // The selected theme still applies to the current page.
     }
   });
 }
