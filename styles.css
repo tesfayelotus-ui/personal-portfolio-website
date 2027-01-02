@@ -470,256 +470,138 @@ html[data-theme="light"] .theme-toggle .moon-icon { display: block; color: #315c
 }
 
 
-/* Keep the theme control anchored below the Tesfaye logo on every page */
+
+/* Clean, consistent site header */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 20;
+  border-bottom: 1px solid var(--line);
   background: rgb(7 20 38 / 94%);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
-html[data-theme="light"] .site-header { background: rgb(255 255 255 / 94%); }
-.site-nav { position: relative; min-height: 104px; }
-.brand-group {
+html[data-theme="light"] .site-header {
+  background: rgb(255 255 255 / 94%);
+}
+.site-header .site-nav {
+  display: flex;
+  min-height: 84px;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0;
+}
+.site-header .brand-group {
   display: flex;
   flex: 0 0 auto;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 7px;
-  align-self: stretch;
-  padding-block: 10px;
+  align-items: center;
+  margin-right: auto;
+  padding: 0;
 }
-.brand-group .theme-toggle { width: 30px; height: 30px; min-height: 30px; flex-basis: 30px; }
-.brand-group .theme-toggle svg { width: 15px; height: 15px; }
-.nav-menu { margin-left: auto; }
-@media (max-width: 900px) {
-  .site-nav { min-height: 100px; }
-  .brand-group { gap: 6px; }
-}
-@media (max-width: 640px) {
-  .site-nav {
-    min-height: 94px;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .brand-group { padding-block: 8px; }
-  .brand-group .theme-toggle { width: 32px; height: 32px; min-height: 32px; flex-basis: 32px; }
-  .menu-toggle { margin-left: auto; }
-  .nav-menu { margin-left: 0; }
-}
-
-
-/* Keep the theme switch a consistent size and place it before Home. */
-.nav-menu .theme-toggle {
+.site-header .theme-toggle {
   display: inline-grid;
-  width: 36px;
-  height: 36px;
-  min-width: 36px;
-  min-height: 36px;
-  flex: 0 0 36px;
+  flex: 0 0 38px;
+  width: 38px;
+  min-width: 38px;
+  height: 38px;
+  min-height: 38px;
+  place-items: center;
   margin: 0;
   padding: 0;
+  border: 1px solid rgb(112 167 255 / 28%);
   border-radius: 50%;
-  transform: none;
+  background: #142943;
+  color: #f6c65b;
+  box-shadow: 0 3px 12px rgb(0 0 0 / 14%);
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
 }
-.nav-menu .theme-toggle:hover {
-  transform: none;
+html[data-theme="light"] .site-header .theme-toggle {
+  border-color: #d6e1ef;
+  background: #ffffff;
+  color: #315c91;
+  box-shadow: 0 3px 12px rgb(24 43 68 / 8%);
 }
-.nav-menu .theme-toggle svg {
-  width: 18px;
-  height: 18px;
+.site-header .theme-toggle:hover {
+  border-color: var(--blue-bright);
+  background: rgb(112 167 255 / 12%);
 }
-@media (max-width: 640px) {
-  .nav-menu .theme-toggle {
-    width: 36px;
-    height: 36px;
-    min-width: 36px;
-    min-height: 36px;
-    flex-basis: 36px;
-    margin: 0;
-  }
+.site-header .theme-toggle:focus-visible {
+  outline: 3px solid var(--blue-bright);
+  outline-offset: 3px;
 }
-
-
-/* Final theme-switch sizing: identical in light and dark modes. */
-.site-header .site-nav .nav-menu > .theme-toggle,
-html[data-theme="light"] body .site-header .site-nav .nav-menu > .theme-toggle {
-  appearance: none;
-  -webkit-appearance: none;
-  box-sizing: border-box;
-  display: inline-grid;
-  width: 36px !important;
-  min-width: 36px !important;
-  max-width: 36px !important;
-  height: 36px !important;
-  min-height: 36px !important;
-  max-height: 36px !important;
-  flex: 0 0 36px !important;
-  align-self: center;
-  place-items: center;
-  margin: 0 !important;
-  padding: 0 !important;
-  border-radius: 50%;
-  line-height: 1;
-  transform: none !important;
+.site-header .theme-toggle svg {
+  display: none;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-.site-header .site-nav .nav-menu > .theme-toggle svg,
-html[data-theme="light"] body .site-header .site-nav .nav-menu > .theme-toggle svg {
+html[data-theme="light"] .site-header .theme-toggle .moon-icon,
+html[data-theme="dark"] .site-header .theme-toggle .sun-icon {
   display: block;
-  width: 18px;
-  height: 18px;
-  flex: 0 0 18px;
 }
-.site-header .site-nav .nav-menu > .theme-toggle:hover,
-.site-header .site-nav .nav-menu > .theme-toggle:active {
-  transform: none !important;
+.site-header .nav-menu {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 14px;
+  width: auto;
+  margin: 0 0 0 14px;
 }
-
-/* Anchor the navigation row so the theme switch never shifts with the active page link. */
-@media (min-width: 641px) {
+.site-header .nav-link {
+  white-space: nowrap;
+}
+.site-header .menu-toggle {
+  display: none;
+}
+@media (max-width: 900px) {
   .site-header .site-nav {
-    justify-content: flex-start;
+    min-height: 76px;
   }
-  .site-header .site-nav > .nav-menu {
-    flex: 1 1 auto;
-    width: auto;
-    margin-left: 32px;
-    justify-content: flex-start;
+  .site-header .nav-menu {
+    gap: 11px;
+    margin-left: 12px;
   }
-}
-@media (max-width: 640px) {
-  .site-header .site-nav > .nav-menu {
-    flex: 1 0 100%;
-    width: 100%;
-    margin-left: 0;
-    justify-content: center;
-  }
-}
-
-/* Keep the logo, theme switch, and navigation together as one compact row. */
-@media (min-width: 641px) {
-  .site-header .site-nav {
-    justify-content: flex-start;
-  }
-  .site-header .site-nav > .nav-menu {
-    flex: 0 0 auto;
-    width: auto;
-    margin-left: 28px;
-    justify-content: flex-start;
-  }
-}
-
-
-/* Stable header layout: the theme control is a separate item before the nav links. */
-@media (min-width: 641px) {
-  .site-header .site-nav {
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    gap: 0;
-  }
-  .site-header .site-nav > .theme-toggle {
-    flex: 0 0 36px !important;
-    margin: 0 0 0 28px !important;
-  }
-  .site-header .site-nav > .nav-menu {
-    display: flex;
-    flex: 0 0 auto;
-    width: auto;
-    margin: 0 0 0 12px;
-    justify-content: flex-start;
+  .site-header .nav-link {
+    font-size: 11px;
   }
 }
 @media (max-width: 640px) {
   .site-header .site-nav {
-    display: flex;
+    min-height: 0;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: center;
+    gap: 0;
+    padding-block: 12px 8px;
   }
-  .site-header .site-nav > .theme-toggle {
-    flex: 0 0 36px !important;
-    margin: 0 0 0 auto !important;
+  .site-header .brand-group {
+    margin-right: auto;
   }
-  .site-header .site-nav > .nav-menu {
+  .site-header .theme-toggle {
+    flex-basis: 36px;
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    min-height: 36px;
+    margin-left: 12px;
+  }
+  .site-header .nav-menu {
     order: 3;
     flex: 1 0 100%;
     width: 100%;
-    margin: 0;
+    flex-wrap: wrap;
     justify-content: center;
+    gap: 2px 16px;
+    margin: 10px 0 0;
+    padding: 0 0 4px;
   }
-}
-/* Show exactly one theme icon for the active theme. */
-.site-header .site-nav > .theme-toggle .sun-icon {
-  display: block !important;
-}
-.site-header .site-nav > .theme-toggle .moon-icon {
-  display: none !important;
-}
-html[data-theme="light"] .site-header .site-nav > .theme-toggle .sun-icon {
-  display: none !important;
-}
-html[data-theme="light"] .site-header .site-nav > .theme-toggle .moon-icon {
-  display: block !important;
-}
-
-
-/* Definitive desktop header layout: brand | theme switch | navigation. */
-@media (min-width: 641px) {
-  .site-header .site-nav {
-    display: grid !important;
-    grid-template-columns: max-content 36px minmax(0, 1fr);
-    align-items: center;
-    justify-content: initial;
-    column-gap: 28px;
-  }
-  .site-header .site-nav > .brand-group {
-    grid-column: 1;
-    grid-row: 1;
-  }
-  .site-header .site-nav > .theme-toggle {
-    grid-column: 2;
-    grid-row: 1;
-    width: 36px !important;
-    min-width: 36px !important;
-    max-width: 36px !important;
-    height: 36px !important;
-    min-height: 36px !important;
-    max-height: 36px !important;
-    margin: 0 !important;
-    flex: none !important;
-    transform: none !important;
-  }
-  .site-header .site-nav > .nav-menu {
-    grid-column: 3;
-    grid-row: 1;
-    display: flex;
-    width: auto;
-    min-width: 0;
-    margin: 0 !important;
-    justify-content: flex-start;
-    gap: 14px;
-  }
-}
-/* The selected theme has one matching icon, never both. */
-.site-header .site-nav > .theme-toggle .sun-icon,
-.site-header .site-nav > .theme-toggle .moon-icon {
-  display: none !important;
-}
-html[data-theme="light"] .site-header .site-nav > .theme-toggle .sun-icon {
-  display: block !important;
-}
-html[data-theme="dark"] .site-header .site-nav > .theme-toggle .moon-icon {
-  display: block !important;
-}
-@media (max-width: 640px) {
-  .site-header .site-nav > .theme-toggle {
-    width: 36px !important;
-    min-width: 36px !important;
-    height: 36px !important;
-    min-height: 36px !important;
-    margin: 0 0 0 auto !important;
+  .site-header .nav-link {
+    padding-block: 7px;
+    font-size: 11px;
   }
 }
