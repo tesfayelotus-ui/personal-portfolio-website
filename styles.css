@@ -605,3 +605,33 @@ html[data-theme="dark"] .site-header .theme-toggle .sun-icon {
     font-size: 11px;
   }
 }
+
+
+/* Prevent page content from shifting when the browser changes color scheme. */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Theme control: fixed footprint and explicit single-icon visibility. */
+.site-header .theme-toggle {
+  box-sizing: border-box;
+  width: 38px !important;
+  min-width: 38px !important;
+  max-width: 38px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  max-height: 38px !important;
+  flex: 0 0 38px !important;
+  padding: 0 !important;
+  transform: none !important;
+}
+.site-header .theme-toggle:hover,
+.site-header .theme-toggle:active {
+  transform: none !important;
+}
+.site-header .theme-toggle svg {
+  display: block;
+}
+.site-header .theme-toggle svg[hidden] {
+  display: none !important;
+}
