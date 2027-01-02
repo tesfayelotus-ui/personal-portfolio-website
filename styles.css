@@ -561,13 +561,27 @@ html[data-theme="dark"] .site-header .theme-toggle .sun-icon {
 }
 @media (max-width: 900px) {
   .site-header .site-nav {
-    min-height: 76px;
+    min-height: 0;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: 8px;
+    padding-block: 12px 8px;
+  }
+  .site-header .brand-group {
+    margin-right: auto;
   }
   .site-header .nav-menu {
-    gap: 11px;
-    margin-left: 12px;
+    order: 3;
+    flex: 1 0 100%;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 16px;
+    margin: 8px 0 0;
+    padding: 0 0 4px;
   }
   .site-header .nav-link {
+    padding-block: 7px;
     font-size: 11px;
   }
 }
