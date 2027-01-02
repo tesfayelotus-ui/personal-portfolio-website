@@ -185,3 +185,17 @@
     grid-column: auto;
   }
 }
+
+
+.cv-status {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  margin: 0;
+  padding: 0 16px;
+  border: 1px solid rgb(112 167 255 / 22%);
+  border-radius: 7px;
+  color: #b7c3d4;
+  font-size: 12px;
+  line-height: 1.6;
+}
