@@ -468,3 +468,44 @@ html[data-theme="light"] .theme-toggle .moon-icon { display: block; color: #315c
   .nav-menu { align-items: center; }
   .theme-toggle { margin: 4px auto 2px; }
 }
+
+
+/* Keep the theme control anchored below the Tesfaye logo on every page */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgb(7 20 38 / 94%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+html[data-theme="light"] .site-header { background: rgb(255 255 255 / 94%); }
+.site-nav { position: relative; min-height: 104px; }
+.brand-group {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 7px;
+  align-self: stretch;
+  padding-block: 10px;
+}
+.brand-group .theme-toggle { width: 30px; height: 30px; min-height: 30px; flex-basis: 30px; }
+.brand-group .theme-toggle svg { width: 15px; height: 15px; }
+.nav-menu { margin-left: auto; }
+@media (max-width: 900px) {
+  .site-nav { min-height: 100px; }
+  .brand-group { gap: 6px; }
+}
+@media (max-width: 640px) {
+  .site-nav {
+    min-height: 94px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand-group { padding-block: 8px; }
+  .brand-group .theme-toggle { width: 32px; height: 32px; min-height: 32px; flex-basis: 32px; }
+  .menu-toggle { margin-left: auto; }
+  .nav-menu { margin-left: 0; }
+}
