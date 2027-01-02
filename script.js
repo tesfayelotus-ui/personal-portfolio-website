@@ -109,10 +109,6 @@ if (themeToggle) {
     themeToggle.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
     themeToggle.setAttribute("title", isLight ? "Switch to dark mode" : "Switch to light mode");
     themeToggle.setAttribute("aria-pressed", String(isLight));
-    const sunIcon = themeToggle.querySelector(".sun-icon");
-    const moonIcon = themeToggle.querySelector(".moon-icon");
-    if (sunIcon) sunIcon.hidden = !isLight;
-    if (moonIcon) moonIcon.hidden = isLight;
     if (themeColor) themeColor.setAttribute("content", isLight ? "#f6f8fc" : "#071426");
   };
 
