@@ -96,3 +96,34 @@ if (menuToggle && navMenu) {
     }
   });
 }
+
+
+const themeToggle = document.querySelector(".theme-toggle");
+if (themeToggle) {
+  const themeIcon = themeToggle.querySelector(".theme-toggle-icon");
+  const themeLabel = themeToggle.querySelector(".theme-toggle-label");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+
+  const applyTheme = (theme) => {
+    const isLight = theme === "light";
+    document.documentElement.dataset.theme = isLight ? "light" : "dark";
+    themeToggle.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
+    themeToggle.setAttribute("title", isLight ? "Switch to dark mode" : "Switch to light mode");
+    themeToggle.setAttribute("aria-pressed", String(isLight));
+    if (themeIcon) themeIcon.textContent = isLight ? "☾" : "☀";
+    if (themeLabel) themeLabel.textContent = isLight ? "Dark mode" : "Light mode";
+    if (themeColor) themeColor.setAttribute("content", isLight ? "#f4f7fc" : "#071426");
+  };
+
+  applyTheme(document.documentElement.dataset.theme || "dark");
+
+  themeToggle.addEventListener("click", () => {
+    const nextTheme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    applyTheme(nextTheme);
+    try {
+      localStorage.setItem("portfolio-theme", nextTheme);
+    } catch {
+      // The theme still works for this page when storage is unavailable.
+    }
+  });
+}
