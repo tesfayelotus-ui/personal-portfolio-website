@@ -109,6 +109,12 @@ if (themeToggle) {
     themeToggle.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
     themeToggle.setAttribute("title", isLight ? "Switch to dark mode" : "Switch to light mode");
     themeToggle.setAttribute("aria-pressed", String(isLight));
+
+    // Force exactly one icon visible; inline !important wins over legacy CSS.
+    const sunIcon = themeToggle.querySelector(".sun-icon");
+    const moonIcon = themeToggle.querySelector(".moon-icon");
+    if (sunIcon) sunIcon.style.setProperty("display", isLight ? "block" : "none", "important");
+    if (moonIcon) moonIcon.style.setProperty("display", isLight ? "none" : "block", "important");
     if (themeColor) themeColor.setAttribute("content", isLight ? "#f6f8fc" : "#071426");
   };
 
